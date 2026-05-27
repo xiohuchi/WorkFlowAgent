@@ -1,59 +1,59 @@
 # WorkFlowAgent
 
-Agentic workflow and LangGraph experiments. This repository contains two independent Python projects demonstrating LLM-based workflow patterns using LangGraph.
+基于 LangGraph 的 Agentic 工作流实验项目，包含两个独立的 Python 项目，演示了不同的 LLM 工作流模式。
 
-## Projects
+## 项目结构
 
-### 1. Agentic Workflow Test (`agentic_workflow_test/`)
+### 1. Agentic Workflow 测试 (`agentic_workflow_test/` )
 
-A multi-agent research workflow with **Planner → Researcher → Writer → Reviewer** pipeline.
+多智能体研究工作流，流程为：**规划 → 研究 → 撰写 → 评审**。
 
-**Features:**
-- **Planner**: Breaks down the user question into a research plan
-- **Researcher**: Simulates searches and summarizes key findings
-- **Writer**: Drafts a professional answer based on research notes
-- **Reviewer**: Evaluates the draft; if rejected, sends feedback back to Writer for revision
-- **Routing**: Conditional routing with a max revision limit
+**功能特性：**
+- **Planner（规划）**：将用户问题分解为研究计划
+- **Researcher（研究）**：模拟搜索并总结关键信息
+- **Writer（撰写）**：基于研究笔记起草专业回答
+- **Reviewer（评审）**：评估草稿质量，若未通过则返回 Writer 修改
+- **路由**：支持条件路由，最多修改 2 次
 
-**Run:**
+**运行方式：**
 ```bash
 cd agentic_workflow_test
 uv run main.py
 ```
 
-### 2. LangGraph Test (`langgraph_test/`)
+### 2. LangGraph 测试 (`langgraph_test/`)
 
-A basic LangGraph workflow demonstrating intent classification and response generation.
+基础的 LangGraph 工作流，演示意图识别与回复生成。
 
-**Pipeline:**
-- **Preprocess**: Cleans user input
-- **Detect Intent**: Classifies intent as `weather`, `news`, or `other`
-- **Retrieve Data**: Simulates data retrieval based on intent
-- **Generate Response**: Produces a friendly final answer
+**流程：**
+- **预处理**：清理用户输入
+- **意图识别**：将意图分类为 `weather`、`news` 或 `other`
+- **数据检索**：根据意图模拟数据检索
+- **生成回复**：生成友好的最终回答
 
-**Run:**
+**运行方式：**
 ```bash
 cd langgraph_test
 uv run main.py
 ```
 
-## Tech Stack
+## 技术栈
 
 - Python >= 3.14
 - [LangGraph](https://github.com/langchain-ai/langgraph)
 - [LangChain](https://github.com/langchain-ai/langchain)
-- [uv](https://docs.astral.sh/uv/) for dependency management
+- [uv](https://docs.astral.sh/uv/) 包管理工具
 
-## Setup
+## 环境准备
 
 ```bash
-# Agentic workflow
+# 安装 Agentic workflow 依赖
 cd agentic_workflow_test
 uv sync
 
-# LangGraph test
+# 安装 LangGraph 测试依赖
 cd langgraph_test
 uv sync
 ```
 
-> Both projects use the Volcano Engine (火山引擎) Ark Coding API as the LLM backend.
+> 两个项目均使用火山引擎 Ark Coding API 作为 LLM 后端。
